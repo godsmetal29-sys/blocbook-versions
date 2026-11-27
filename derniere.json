@@ -1,0 +1,15 @@
+{
+  "version": "1.3.1",
+  "publieeLe": "2026-11-27T22:24:35.840Z",
+  "notes": "- L'application et le navigateur partagent les mêmes fiches\n- Une seule des deux ouverte à la fois, pour ne rien perdre\n- Mises à jour directement dans l'application",
+  "portable": {
+    "nom": "BLOCBOOK-1.3.1-portable.exe",
+    "taille": 110874331,
+    "sha256": "cb88c1a093e447e83933e90e130ffe8d2766e5dba84ac3a1a7a1debe7cb76a86",
+    "parties": [
+      "https://raw.githubusercontent.com/godsmetal29-sys/blocbook-versions/refs/heads/versions/1.3.1/BLOCBOOK-1.3.1-portable.exe.00",
+      "https://raw.githubusercontent.com/godsmetal29-sys/blocbook-versions/refs/heads/versions/1.3.1/BLOCBOOK-1.3.1-portable.exe.01",
+      "https://raw.githubusercontent.com/godsmetal29-sys/blocbook-versions/refs/heads/versions/1.3.1/BLOCBOOK-1.3.1-portable.exe.02"
+    ]
+  }
+}
