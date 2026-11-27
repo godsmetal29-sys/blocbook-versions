@@ -1,0 +1,35 @@
+# Publie une version de BLOCBOOK : une branche « publier/x.y.z » apporte le .exe (en morceaux de moins de 50 Mo,
+# la limite de GitHub par fichier), ses notes et son empreinte. On recolle le .exe, on vérifie l'empreinte,
+# on crée la Release vx.y.z (celle que la bannière de l'application trouve), puis on efface la branche.
+name: Publier une version
+
+on:
+  push:
+    branches: ['publier/**']
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recoller le .exe et vérifier son empreinte
+        run: |
+          set -euo pipefail
+          VERSION="$(cat version.txt)"
+          NOM="$(cat nom.txt)"
+          cat parties/* > "$NOM"
+          echo "$(cat sha256.txt)  $NOM" | sha256sum -c -
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "NOM=$NOM" >> "$GITHUB_ENV"
+
+      - name: Créer la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" "$NOM" --target main --title "BLOCBOOK $VERSION" --notes-file notes.md --latest
+
+      - name: Effacer la branche de publication
+        run: git push origin --delete "$GITHUB_REF_NAME"
