@@ -1,0 +1,2 @@
+- Les fiches partagées entre l'application et le navigateur
+- Bannière de mise à jour
